@@ -1,0 +1,44 @@
+@media(max-width:768px) {
+    .swiper-slide {
+        height: 424px;
+    }
+    .hero-section {
+        height: 350px;
+    }
+    .text-content h2 {
+        font-size: 36px;
+        letter-spacing: 0.5px;
+    }
+    .button-holder {
+        justify-content: start;
+        margin-top: 20px;
+    }
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .filter-links ul {
+        padding-left: 0rem;
+    }
+    .section-heading-holder {
+        padding-bottom: 5px;
+    }
+    .navbar-nav {
+        text-align: center;
+        gap: 15px;
+        padding-top: 10px;
+    }
+    .pagination ul {
+        padding-left: 0rem;
+    }
+}
+@media(max-width:992px) { 
+   .navbar-nav {
+        text-align: center;
+        gap: 15px;
+        padding-top: 10px;
+    }
+    .pagination ul {
+        padding-left: 0rem;
+    }
+}

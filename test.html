@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Custom Accordion</title>
+    <style>
+        .accordion-item {
+            border: 1px solid #ccc;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .accordion-header {
+            background: #f1f1f1;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 10px;
+            background: #fff;
+        }
+
+        .accordion-content.open {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Custom Accordion</h3>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Item 1</div>
+        <div class="accordion-content">
+            <p>This is the content for item 1.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Item 2</div>
+        <div class="accordion-content">
+            <p>This is the content for item 2.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Item 3</div>
+
+    </div>
+
+    <script>
+        const headers = document.querySelectorAll('.accordion-header');
+
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+
+                // Close any open items (optional)
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    if (item !== content) {
+                        item.style.maxHeight = null;
+                        item.classList.remove('open');
+                    }
+                });
+
+                // Toggle current item
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    content.classList.remove('open');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    content.classList.add('open');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
